@@ -1,0 +1,53 @@
+@{
+    Layout = "_Layout";
+    ViewBag.Titulo = "Detalhes da Categoria";
+}
+
+@model DetalhesCategoriaViewModel;
+
+<div class="card border-primary-subtle shadow-sm mx-auto p-4" style="max-width: 720px;">
+    <dl class="row mb-0">
+        <dt class="col-sm-4 fw-semibold text-primary text-uppercase small">ID</dt>
+        <dd class="col-sm-8 text-break">@Model.Id</dd>
+
+        <dt class="col-sm-4 fw-semibold text-primary text-uppercase small">Título</dt>
+        <dd class="col-sm-8">@Model.Titulo</dd>
+    </dl>
+
+    <hr class="my-4">
+
+    <h5 class="mb-3">Despesas vinculadas</h5>
+
+    @if (Model.Despesas.Count == 0)
+    {
+        <div class="alert alert-primary border-start border-primary border-4 rounded-3" role="alert">
+            Nenhuma despesa vinculada a esta categoria.
+        </div>
+    }
+    else
+    {
+        <table class="table table-sm align-middle">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Data</th>
+                    <th class="text-end">Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DespesaResumoViewModel d in Model.Despesas)
+                {
+                    <tr>
+                        <td>@d.Descricao</td>
+                        <td>@d.DataOcorrencia.ToString("dd/MM/yyyy")</td>
+                        <td class="text-end">@d.Valor.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="d-flex justify-content-end gap-2 mt-4">
+        <a class="btn btn-outline-primary rounded-pill px-4" asp-action="Listar">Voltar</a>
+    </div>
+</div>
