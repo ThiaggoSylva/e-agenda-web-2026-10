@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using eAgenda.Dominio.Compartilhado;
 using eAgenda.Dominio.Modulos.ModuloContato;
 
@@ -5,6 +6,11 @@ namespace eAgenda.Dominio.Modulos.ModuloCompromisso;
 
 public class Compromisso : EntidadeBase<Compromisso>
 {
+    private static readonly Regex RegexLink = new(
+        @"^https?:\/\/[^\s/$.?#].[^\s]*$",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase
+    );
+
     public string Assunto { get; set; } = string.Empty;
     public DateTime DataOcorrencia { get; set; } = DateTime.Today;
     public TimeSpan HoraInicio { get; set; }
@@ -72,6 +78,11 @@ public class Compromisso : EntidadeBase<Compromisso>
 
         if (!string.IsNullOrWhiteSpace(Link) && Link.Length > 500)
             erros.Add("O campo \"Link\" deve conter no máximo 500 caracteres.");
+
+        if (Tipo == TipoCompromisso.Remoto
+            && !string.IsNullOrWhiteSpace(Link)
+            && !RegexLink.IsMatch(Link))
+            erros.Add("O campo \"Link\" deve conter uma URL válida (ex.: https://exemplo.com).");
 
         return erros;
     }

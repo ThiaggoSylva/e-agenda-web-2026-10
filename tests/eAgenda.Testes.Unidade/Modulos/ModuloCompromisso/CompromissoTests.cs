@@ -189,7 +189,7 @@ public sealed class CompromissoTests
     [TestMethod]
     public void Validar_RemotoComLinkAcimaDoMaximo_DeveRetornarErro()
     {
-        // Arranjo (CT-CMP-011) — variação de formato/tamanho do link
+        // Arranjo — variação de tamanho do link (limite de 500 caracteres)
         Compromisso compromisso = CriarCompromissoValido(
             tipo: TipoCompromisso.Remoto,
             local: null,
@@ -201,6 +201,40 @@ public sealed class CompromissoTests
 
         // Asserção
         Assert.Contains("O campo \"Link\" deve conter no máximo 500 caracteres.", erros);
+    }
+
+    [TestMethod]
+    public void Validar_RemotoComLinkEmFormatoInvalido_DeveRetornarErro()
+    {
+        // Arranjo (CT-CMP-011)
+        Compromisso compromisso = CriarCompromissoValido(
+            tipo: TipoCompromisso.Remoto,
+            local: null,
+            link: "link-da-reuniao"
+        );
+
+        // Ação
+        List<string> erros = compromisso.Validar();
+
+        // Asserção
+        Assert.Contains("O campo \"Link\" deve conter uma URL válida (ex.: https://exemplo.com).", erros);
+    }
+
+    [TestMethod]
+    public void Validar_RemotoComLinkValido_NaoDeveRetornarErroDeFormato()
+    {
+        // Arranjo — contraprova de CT-CMP-011
+        Compromisso compromisso = CriarCompromissoValido(
+            tipo: TipoCompromisso.Remoto,
+            local: null,
+            link: "https://meet.example.com/sala-123"
+        );
+
+        // Ação
+        List<string> erros = compromisso.Validar();
+
+        // Asserção
+        Assert.IsEmpty(erros);
     }
 
     [TestMethod]
