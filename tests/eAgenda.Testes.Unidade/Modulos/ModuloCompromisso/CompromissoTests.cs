@@ -328,6 +328,7 @@ public sealed class CompromissoTests
         Assert.IsEmpty(erros);
     }
 
+
     #endregion
 
     private static Compromisso CriarCompromissoValido(
